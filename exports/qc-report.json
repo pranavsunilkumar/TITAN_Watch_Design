@@ -12,9 +12,9 @@
     "pass": true
   },
   "colourDistribution": {
-    "midnight": 60,
-    "dusk": 35.2,
-    "accent": 4.8
+    "midnight": 59.7,
+    "dusk": 35.1,
+    "accent": 5.2
   },
   "contrast": {
     "Day (cyan)": 13.3,
@@ -24,7 +24,7 @@
     "Hands (warm white)": 17.3,
     "minimumRequired": "4.5 (WCAG AA body text)"
   },
-  "aodLitPixels": "1.7%",
+  "aodLitPixels": "2.1%",
   "textOnFace": {
     "active": [
       "SUN",
@@ -38,6 +38,16 @@
       "6,248",
       "72%"
     ]
+  },
+  "kitMinimums": {
+    "smallestTextPx": 21,
+    "textRule": ">= 21",
+    "stepsIconPx": [
+      27,
+      26.5
+    ],
+    "iconRule": ">= 25",
+    "pass": true
   },
   "logos": "none (no <image> elements, no brand marks)",
   "imagesEmbedded": 0

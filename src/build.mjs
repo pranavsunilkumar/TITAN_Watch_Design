@@ -227,6 +227,14 @@ qc.aodLitPixels = +(100 * lit / aodTotal).toFixed(1) + '%';
 // 3f. Text inventory: only essential data may appear on the face.
 const texts = (svg) => [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
 qc.textOnFace = { active: texts(faces['VCM_Afterglow_Active']), aod: texts(faces['VCM_Afterglow_AOD']) };
+// 3g. Official kit minimums: text >= 21 px, icons >= 25 px.
+const sizes = [...faces['VCM_Afterglow_Active'].matchAll(/<text[^>]*font-size="([\d.]+)"/g)].map((m) => +m[1]);
+const iconGroup = faces['VCM_Afterglow_Active'].match(/<g id="Steps_Icon"[\s\S]*?\n    <\/g>/)[0];
+const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${CANVAS}" height="${CANVAS}" viewBox="0 0 ${CANVAS} ${CANVAS}">${iconGroup}</svg>`;
+let ix0 = 1e9, ix1 = 0, iy0 = 1e9, iy1 = 0;
+{ const img = px(iconSvg); for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) if (img.pixels[(y * img.width + x) * 4 + 3] > 20) { ix0 = Math.min(ix0, x); ix1 = Math.max(ix1, x); iy0 = Math.min(iy0, y); iy1 = Math.max(iy1, y); } }
+qc.kitMinimums = { smallestTextPx: Math.min(...sizes), textRule: '>= 21', stepsIconPx: [+((ix1 - ix0 + 1) / S).toFixed(1), +((iy1 - iy0 + 1) / S).toFixed(1)], iconRule: '>= 25',
+  pass: Math.min(...sizes) >= 21 && (ix1 - ix0 + 1) / S >= 25 && (iy1 - iy0 + 1) / S >= 25 };
 qc.logos = 'none (no <image> elements, no brand marks)';
 qc.imagesEmbedded = (faces['VCM_Afterglow_Active'].match(/<image/g) || []).length;
 

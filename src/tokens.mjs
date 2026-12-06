@@ -42,9 +42,12 @@ export const COLOR = {
 
 export const FONT = {
   family: 'Jost',            // SIL Open Font License 1.1, free for commercial use
-  dayDate: { day: 12, date: 26, dayWeight: 500, dateWeight: 400, dayTracking: 2.4 },
-  steps: { size: 19, weight: 400 },
-  battery: { size: 12, weight: 500, tracking: 1 },
+  // Official kit: text no smaller than 21 px, icons no smaller than 25 px.
+  minTextPx: 21,
+  minIconPx: 25,
+  dayDate: { day: 21, date: 32, dayWeight: 500, dateWeight: 400, dayTracking: 2 },
+  steps: { size: 22, weight: 400 },
+  battery: { size: 21, weight: 500, tracking: 0.5 },
 };
 
 // Demo data used for static previews. The prototype swaps in live values.

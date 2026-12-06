@@ -9,8 +9,10 @@ Analog smartwatch face for the Titan Watch Face Design Challenge 2026.
 | Field | Text |
 |---|---|
 | Design title | Vice City Minimal: Afterglow |
-| Theme / category | Retro-futuristic minimal / Analog with complications |
-| Concept (2–3 sentences) | A midnight analog dial that warms into a magenta dusk towards six o'clock, as a coastal city sky does after sunset. The retro striped sun on the horizon is the battery gauge: each band is 20% of charge, so a full battery is a full sun and a low battery is a sunset. Warm-white hands and batons carry the time, and neon is kept to thin lines so the face stays calm and readable. |
+| Theme / category | Open Innovation / Retro-futuristic minimal analog |
+| Concept (96 words, for the 50–100 word field) | Theme: Retro-futuristic neon, inspired by the sunsets and nightlife of a coastal Vice City. A midnight analog dial warms into a magenta dusk towards six o'clock. The striped retro sun on the horizon doubles as the battery gauge: each band is 20% of charge, so a full battery is a full sun and a low battery is a sunset. Warm-white hands and batons keep the time readable at a glance, while neon pink, cyan and orange stay as thin accents. Day, date and steps sit inside the inner circle, and the outer ring is purely decorative. |
+
+**Submitting through Adobe Creative Cloud:** follow [`adobe/ADOBE_SUBMISSION_GUIDE.md`](adobe/ADOBE_SUBMISSION_GUIDE.md) and start from [`adobe/VCM_Afterglow_Adobe-Starter.zip`](adobe/VCM_Afterglow_Adobe-Starter.zip).
 
 ## Files
 
@@ -93,9 +95,9 @@ The hour hand is 63% of the minute hand's length and nearly twice its width, so 
 
 | Position | Content | Style |
 |---|---|---|
-| 9 o'clock | Day `SUN` over date `06` | Day Jost Medium 12, tracking 2.4, cyan. Date Jost Regular 26, warm white |
-| 3 o'clock | Footprint icon, steps `6,248`, 5-segment goal bar (20% of goal per segment) | Icon and lit segments cyan. Value Jost Regular 19, warm white |
-| 6 o'clock | Sun battery gauge plus `72%` | 5 bands light from the horizon up, 20% each. Lit bands use an orange-to-pink gradient, unlit `#3A1F3E`. Value Jost Medium 12 at 72% opacity |
+| 9 o'clock | Day `SUN` over date `06` | Day Jost Medium 21, tracking 2, cyan. Date Jost Regular 32, warm white |
+| 3 o'clock | Footprint icon (27 × 26.5 px), steps `6,248`, 5-segment goal bar (20% of goal per segment) | Icon and lit segments cyan. Value Jost Regular 22, warm white |
+| 6 o'clock | Sun battery gauge plus `72%` | 5 bands light from the horizon up, 20% each. Lit bands use an orange-to-pink gradient, unlit `#3A1F3E`. Value Jost Medium 21 at 72% opacity |
 
 The 5-step segmenting repeats across the sun, the steps bar and the counterweight. It is the face's one visual rhythm.
 
@@ -117,7 +119,7 @@ The 5-step segmenting repeats across the sun, the steps bar and the counterweigh
 ### States
 
 1. **Active.** Full colour with a live sweep second hand.
-2. **Always-on.** Black dial, outlined hands and batons, no second hand or glows, dimmed complications. Only lit sun bands show, in pink at 45% opacity. 1.7% of pixels are lit.
+2. **Always-on.** Black dial, outlined hands and batons, no second hand or glows, dimmed complications. Only lit sun bands show, in pink at 45% opacity. 2.1% of pixels are lit.
 
 ## Phase 4: Quality checks
 
@@ -128,7 +130,8 @@ These come from `exports/qc-report.json`, measured on the rendered artwork.
 | Time readability | Hands and batons in warm white at 16.9–17.3:1 contrast. The hour/minute hands differ in length and width |
 | Inner-circle rule | Functional layers rendered alone at 8 hand positions: furthest painted pixel at r 196.2, **0 pixels beyond r 200**. Pass |
 | Outer ring decorative only | No text and no data in group `01_Outer-Ring_Decorative`. Its content starts at r 200.7. Pass |
-| 60-30-10 | Pixel share: **Midnight 60.0%, Dusk 35.2%, accents 4.8%**. The accent group is under 10% by area on purpose; on a dark AMOLED dial, bright neon carries more visual weight than its area |
+| 60-30-10 | Pixel share: **Midnight 59.7%, Dusk 35.1%, accents 5.2%**. The accent group is under 10% by area on purpose; on a dark AMOLED dial, bright neon carries more visual weight than its area |
+| Official kit minimums | Smallest text 21 px (rule: at least 21 px). Steps icon 27 × 26.5 px (rule: at least 25 px). The sun gauge is 68 px wide. Pass |
 | Text contrast (WCAG AA ≥ 4.5) | Day 13.3, date 16.9, steps 17.2, battery 7.7. Pass |
 | Text on face | Only `SUN`, `06`, `6,248`, `72%`. No labels, slogans or words |
 | Logos or third-party assets | None. No embedded images. All shapes are original vectors and nothing is taken from GTA artwork |
@@ -150,10 +153,10 @@ No Figma file exists yet; one must be created from these assets.
    05_Hands                   Hand_Hour, Hand_Minute, Hand_Second (Second_Glow, Second_Needle, Second_Counterweight-Sun), Hub
    ```
 4. Check the glows. If `Halo_Glow` or `Second_Glow` comes in without blur, add a Layer blur of 4 to it. If the hand shadows are missing, add a drop shadow (Y 2, blur 5, black at 70%) to `Hand_Hour` and `Hand_Minute`.
-5. Create colour styles from the palette table and text styles (Jost 12/500, 19/400, 26/400). Then export the frames as PNG at 4×.
+5. Create colour styles from the palette table and text styles (Jost 21/500, 22/400, 32/400). Then export the frames as PNG at 4×.
 6. Share the file with "Anyone with the link can view" or "can edit" as the rules require, and submit that link.
 
 ## Assumptions to confirm
 
-- **Canvas and inner-circle size.** I couldn't find the official template online, so I assumed a 466 px display with a 200 px inner-circle radius. If the challenge template defines different dimensions, change `CANVAS` and `R` in `src/tokens.mjs` and run `npm run build`. Every layer and check updates from there.
+- **Canvas and inner-circle size.** The official Titan/Fastrack design kit lists 466 × 466 as an accepted round resolution. Its zone diagram (time and data in zone A, decorations only in ring B) gives no exact radius, so the inner circle is set at 200 px of the 233 px screen radius. To change it, edit `CANVAS` and `R` in `src/tokens.mjs` and run `npm run build`.
 - **Demo values.** The static previews show 10:08:36, Sunday 06, 6,248 steps and 72% battery. The 72% shows four lit bands, which demonstrates how the gauge works.

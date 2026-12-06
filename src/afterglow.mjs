@@ -61,7 +61,11 @@ export function defs(state) {
   <filter id="fx-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
   <filter id="fx-glow-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter>
   <filter id="fx-hand-shadow" x="-50%" y="-20%" width="200%" height="140%">
-    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.7"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur"/>
+    <feOffset in="blur" dx="0" dy="2" result="offset"/>
+    <feFlood flood-color="#000000" flood-opacity="0.7"/>
+    <feComposite in2="offset" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
 </defs>`;
 }
@@ -93,7 +97,6 @@ export function innerDial(state) {
   ${aod ? '' : `<g id="Horizon_Reflection" fill="${K.neonPink}">
     <rect x="${C - 20}" y="${C + 75}" width="40" height="1.6" rx="0.8" opacity="0.55"/>
     <rect x="${C - 11}" y="${C + 80}" width="22" height="1.4" rx="0.7" opacity="0.32"/>
-    <rect x="${C - 5}" y="${C + 84.5}" width="10" height="1.2" rx="0.6" opacity="0.18"/>
   </g>`}
 </g>`;
 }
@@ -159,7 +162,7 @@ export function complications(state, data = DEMO) {
   const segLit = Math.floor(stepsPct * 5);
   const sx = C + 95, segW = 9, segGap = 2.5, barW = 5 * segW + 4 * segGap;
   const segs = Array.from({ length: 5 }, (_, i) =>
-    `<rect id="Steps-Segment_${i + 1}${i < segLit ? '_On' : '_Off'}" x="${f(sx - barW / 2 + i * (segW + segGap))}" y="${C + 14}" width="${segW}" height="2.4" rx="1.2" fill="${i < segLit ? K.electricCyan : K.segmentOffCool}"${aod && i < segLit ? ' opacity="0.5"' : ''}/>`
+    `<rect id="Steps-Segment_${i + 1}${i < segLit ? '_On' : '_Off'}" x="${f(sx - barW / 2 + i * (segW + segGap))}" y="${C + 18}" width="${segW}" height="2.6" rx="1.2" fill="${i < segLit ? K.electricCyan : K.segmentOffCool}"${aod && i < segLit ? ' opacity="0.5"' : ''}/>`
   ).join('\n      ');
 
   const dimText = aod ? ' opacity="0.6"' : '';
@@ -168,19 +171,19 @@ export function complications(state, data = DEMO) {
 
   return `<g id="04_Complications" font-family="${FONT.family}">
   <g id="Comp_Day-Date"${dimText}>
-    <text id="Day" x="${dx}" y="${C - 9}" text-anchor="middle" font-size="${FONT.dayDate.day}" font-weight="${FONT.dayDate.dayWeight}" letter-spacing="${FONT.dayDate.dayTracking}" fill="${K.electricCyan}">${data.day}</text>
-    <text id="Date" x="${dx}" y="${C + 19}" text-anchor="middle" font-size="${FONT.dayDate.date}" font-weight="${FONT.dayDate.dateWeight}" fill="${K.warmWhite}">${data.date}</text>
+    <text id="Day" x="${dx}" y="${C - 14}" text-anchor="middle" font-size="${FONT.dayDate.day}" font-weight="${FONT.dayDate.dayWeight}" letter-spacing="${FONT.dayDate.dayTracking}" fill="${K.electricCyan}">${data.day}</text>
+    <text id="Date" x="${dx}" y="${C + 22}" text-anchor="middle" font-size="${FONT.dayDate.date}" font-weight="${FONT.dayDate.dateWeight}" fill="${K.warmWhite}">${data.date}</text>
   </g>
   <g id="Comp_Steps"${dimText}>
     <g id="Steps_Icon" fill="${K.electricCyan}">
-      <g id="Footprint_L" transform="translate(${sx - 4.2} ${C - 26}) rotate(-10)">
-        <ellipse cx="0" cy="-2.2" rx="2.4" ry="3.6"/><circle cx="0" cy="3.4" r="1.6"/>
+      <g id="Footprint_L" transform="translate(${sx - 8.5} ${C - 29}) rotate(-10)">
+        <ellipse cx="0" cy="-4" rx="4" ry="6.2"/><circle cx="0" cy="6.2" r="2.7"/>
       </g>
-      <g id="Footprint_R" transform="translate(${sx + 4.2} ${C - 30}) rotate(10)">
-        <ellipse cx="0" cy="-2.2" rx="2.4" ry="3.6"/><circle cx="0" cy="3.4" r="1.6"/>
+      <g id="Footprint_R" transform="translate(${sx + 8.5} ${C - 36}) rotate(10)">
+        <ellipse cx="0" cy="-4" rx="4" ry="6.2"/><circle cx="0" cy="6.2" r="2.7"/>
       </g>
     </g>
-    <text id="Steps_Value" x="${sx}" y="${C + 7}" text-anchor="middle" font-size="${FONT.steps.size}" font-weight="${FONT.steps.weight}" fill="${K.warmWhite}">${stepsStr}</text>
+    <text id="Steps_Value" x="${sx}" y="${C + 9}" text-anchor="middle" font-size="${FONT.steps.size}" font-weight="${FONT.steps.weight}" fill="${K.warmWhite}">${stepsStr}</text>
     <g id="Steps_Goal-Bar">
       ${segs}
     </g>
@@ -189,7 +192,7 @@ export function complications(state, data = DEMO) {
     <g id="Sun_Gauge" clip-path="url(#clip-sun)">
       ${bands.join('\n      ')}
     </g>
-    <text id="Battery_Value" x="${C}" y="${C + 104}" text-anchor="middle" font-size="${FONT.battery.size}" font-weight="${FONT.battery.weight}" letter-spacing="${FONT.battery.tracking}" fill="${K.warmWhite}" opacity="${aod ? 0.45 : 0.72}">${data.battery}%</text>
+    <text id="Battery_Value" x="${C}" y="${C + 114}" text-anchor="middle" font-size="${FONT.battery.size}" font-weight="${FONT.battery.weight}" letter-spacing="${FONT.battery.tracking}" fill="${K.warmWhite}" opacity="${aod ? 0.45 : 0.72}">${data.battery}%</text>
   </g>
 </g>`;
 }
