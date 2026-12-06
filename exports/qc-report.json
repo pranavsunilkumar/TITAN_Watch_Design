@@ -1,0 +1,44 @@
+{
+  "innerCircle": {
+    "limitRadius": 200,
+    "maxPaintedRadius": 196.2,
+    "pixelsOutside": 0,
+    "pass": true
+  },
+  "outerRing": {
+    "textElements": 0,
+    "minPaintedRadius": 200.7,
+    "note": "Halo glow may soften up to 6px inward; this is light spill, not content.",
+    "pass": true
+  },
+  "colourDistribution": {
+    "midnight": 60,
+    "dusk": 35.2,
+    "accent": 4.8
+  },
+  "contrast": {
+    "Day (cyan)": 13.3,
+    "Date (warm white)": 16.9,
+    "Steps (warm white)": 17.2,
+    "Battery % (warm white @72%)": 7.7,
+    "Hands (warm white)": 17.3,
+    "minimumRequired": "4.5 (WCAG AA body text)"
+  },
+  "aodLitPixels": "1.7%",
+  "textOnFace": {
+    "active": [
+      "SUN",
+      "06",
+      "6,248",
+      "72%"
+    ],
+    "aod": [
+      "SUN",
+      "06",
+      "6,248",
+      "72%"
+    ]
+  },
+  "logos": "none (no <image> elements, no brand marks)",
+  "imagesEmbedded": 0
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="VCM_Variant-B_Neon-Tube" width="466" height="466" viewBox="0 0 466 466">
+<defs>
+  <filter id="fx-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter>
+  <linearGradient id="grad-halo" x1="0" y1="27" x2="0" y2="439" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#2EE6FF"/><stop offset="0.5" stop-color="#FF2E88"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
+  <linearGradient id="grad-knurl" x1="0" y1="0" x2="0" y2="466" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#20223A"/><stop offset="1" stop-color="#3A1E33"/></linearGradient></defs>
+<circle cx="233" cy="233" r="233" fill="#030306"/>
+<g id="Halo_Pink">
+    <g opacity="0.8" filter="url(#fx-glow)" stroke="#FF2E88"><circle cx="233" cy="233" r="210" fill="none" stroke-width="2"/></g>
+    <g stroke="#FF2E88"><circle cx="233" cy="233" r="210" fill="none" stroke-width="2"/></g></g>
+<g id="Halo_Cyan">
+    <g opacity="0.8" filter="url(#fx-glow)" stroke="#2EE6FF"><circle cx="233" cy="233" r="220" fill="none" stroke-width="1.4"/></g>
+    <g stroke="#2EE6FF"><circle cx="233" cy="233" r="220" fill="none" stroke-width="1.4"/></g></g>
+<circle cx="233" cy="233" r="200" fill="#07070E"/>
+<g id="Indices">
+    <g opacity="0.8" filter="url(#fx-glow)" stroke="#2EE6FF"><g stroke-width="2.6" stroke-linecap="round"><line x1="233" y1="67" x2="233" y2="45" /><line x1="316" y1="89.24" x2="324" y2="75.38" /><line x1="376.76" y1="150" x2="390.62" y2="142" /><line x1="399" y1="233" x2="421" y2="233" /><line x1="376.76" y1="316" x2="390.62" y2="324" /><line x1="316" y1="376.76" x2="324" y2="390.62" /><line x1="233" y1="399" x2="233" y2="421" /><line x1="150" y1="376.76" x2="142" y2="390.62" /><line x1="89.24" y1="316" x2="75.38" y2="324" /><line x1="67" y1="233" x2="45" y2="233" /><line x1="89.24" y1="150" x2="75.38" y2="142" /><line x1="150" y1="89.24" x2="142" y2="75.38" /></g></g>
+    <g stroke="#2EE6FF"><g stroke-width="2.6" stroke-linecap="round"><line x1="233" y1="67" x2="233" y2="45" /><line x1="316" y1="89.24" x2="324" y2="75.38" /><line x1="376.76" y1="150" x2="390.62" y2="142" /><line x1="399" y1="233" x2="421" y2="233" /><line x1="376.76" y1="316" x2="390.62" y2="324" /><line x1="316" y1="376.76" x2="324" y2="390.62" /><line x1="233" y1="399" x2="233" y2="421" /><line x1="150" y1="376.76" x2="142" y2="390.62" /><line x1="89.24" y1="316" x2="75.38" y2="324" /><line x1="67" y1="233" x2="45" y2="233" /><line x1="89.24" y1="150" x2="75.38" y2="142" /><line x1="150" y1="89.24" x2="142" y2="75.38" /></g></g></g>
+<g font-family="Jost" text-anchor="middle">
+  <text x="233" y="163" font-size="15" font-weight="500" letter-spacing="3" fill="#FF2E88">SUN 06</text>
+  <text x="233" y="315" font-size="17" font-weight="400" fill="#2EE6FF">6,248</text>
+  <text x="233" y="335" font-size="11" font-weight="500" letter-spacing="1" fill="#F3EDE4" opacity="0.6">72%</text>
+</g>
+<g transform="rotate(304.3 233 233)"><g id="Hour">
+    <g opacity="0.8" filter="url(#fx-glow)" stroke="#FF2E88"><path d="M 227 247 L 227 131 A 6 6 0 0 1 239 131 L 239 247 Z" fill="none" stroke-width="2"/></g>
+    <g stroke="#FF2E88"><path d="M 227 247 L 227 131 A 6 6 0 0 1 239 131 L 239 247 Z" fill="none" stroke-width="2"/></g></g></g>
+<g transform="rotate(51.6 233 233)"><g id="Minute">
+    <g opacity="0.8" filter="url(#fx-glow)" stroke="#2EE6FF"><path d="M 228.5 247 L 228.5 69.5 A 4.5 4.5 0 0 1 237.5 69.5 L 237.5 247 Z" fill="none" stroke-width="2"/></g>
+    <g stroke="#2EE6FF"><path d="M 228.5 247 L 228.5 69.5 A 4.5 4.5 0 0 1 237.5 69.5 L 237.5 247 Z" fill="none" stroke-width="2"/></g></g></g>
+<g transform="rotate(216 233 233)"><rect x="232.25" y="49" width="1.5" height="214" fill="#F3EDE4"/></g>
+<circle cx="233" cy="233" r="5" fill="#F3EDE4"/>
+</svg>
