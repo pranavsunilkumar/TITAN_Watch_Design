@@ -137,7 +137,7 @@ export function indices(state) {
 // ---------------------------------------------------------------- 04 complications
 // Battery: the retro sun is the gauge. Five bands light from the horizon up,
 // 20% per band, so a full battery is a full sun and a low battery is a sunset.
-const SUN_BANDS = [ // [top offset from sun top, height]; gaps widen towards the horizon
+export const SUN_BANDS = [ // [top offset from sun top, height]; gaps widen towards the horizon
   [0, 9], [10.5, 6.5], [18.5, 5.5], [25.5, 4], [31.5, 2.5],
 ];
 export function batteryLitBands(pct) {

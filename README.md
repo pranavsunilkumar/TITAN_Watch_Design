@@ -24,6 +24,8 @@ Analog smartwatch face for the Titan Watch Face Design Challenge 2026.
 | `exports/svg/final/*.svg` | Editable vector artwork, one file per state |
 | `figma/VCM_Afterglow_Figma-Board.svg` | Both state frames and palette in one file, for Figma import |
 | `exports/svg/exploration/`, `exports/png/exploration/` | Variants B and C and the comparison sheet |
+| `figma/insights/Slide_01…06_*.svg` | Six 1920 × 1080 explainer slides for Figma: hero, sun battery, two states, anatomy, colour and type, quality checks. Original Vice City-style sunset background, no GTA artwork |
+| `exports/png/insights/*.png` | The same slides as PNG |
 | `prototype/index.html` | Live clock: real time, day/date, smooth sweep, AOD toggle, battery slider (or the device battery where the browser exposes it) |
 | `exports/qc-report.json` | Automated compliance measurements |
 | `src/tokens.mjs` | Every colour, radius and type size |

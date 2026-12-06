@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Vice City Minimal / Afterglow watchface: generator, exports and prototype",
   "scripts": {
-    "build": "node src/build.mjs"
+    "build": "node src/build.mjs && node src/insights.mjs"
   },
   "keywords": [],
   "author": "",
